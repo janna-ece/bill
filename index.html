@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HJR Flower Shop - Elegant Bill</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .receipt-container {
+            width: 320px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+        .receipt-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .receipt-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+        }
+        .receipt-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .receipt-subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        .florist-name {
+            font-size: 12px;
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            margin-top: 5px;
+        }
+        .receipt-body {
+            padding: 20px;
+        }
+        .bill-to {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        .section-title {
+            font-size: 14px;
+            color: #4CAF50;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title i {
+            margin-right: 8px;
+        }
+        .input-group {
+            margin-bottom: 10px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 12px;
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        .items-table th {
+            text-align: left;
+            padding: 8px 5px;
+            border-bottom: 2px solid #4CAF50;
+            color: #2E7D32;
+            font-weight: 600;
+        }
+        .items-table td {
+            padding: 8px 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .items-table input {
+            width: 100%;
+            border: none;
+            font-size: 12px;
+            padding: 4px;
+        }
+        .items-table .quantity input, .items-table .price input {
+            text-align: center;
+        }
+        .add-item-btn {
+            width: 100%;
+            background: #f5f5f5;
+            border: 1px dashed #4CAF50;
+            color: #2E7D32;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+        .add-item-btn:hover {
+            background: #e8f5e9;
+        }
+        .add-item-btn i {
+            margin-right: 5px;
+        }
+        .total-row {
+            font-weight: bold;
+            background: #f9f9f9;
+        }
+        .total-row td {
+            border-top: 2px solid #ddd;
+            padding: 10px 5px;
+        }
+        #total-cell {
+            font-weight: bold;
+            color: #2E7D32;
+            text-align: center;
+        }
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .action-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .action-btn i {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .generate-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        .generate-btn:hover {
+            background: #2E7D32;
+        }
+        .print-btn {
+            background: #2196F3;
+            color: white;
+        }
+        .print-btn:hover {
+            background: #0b7dda;
+        }
+        .reset-btn {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .reset-btn:hover {
+            background: #e0e0e0;
+        }
+        .receipt-footer {
+            background: #f9f9f9;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            border-top: 1px dashed #ddd;
+        }
+        .thank-you {
+            color: #4CAF50;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .receipt-container {
+                width: 100%;
+                box-shadow: none;
+            }
+            .actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <div class="receipt-title">HJR FLOWER SHOP</div>
+            <div class="receipt-subtitle">Beautiful Arrangements for Every Occasion</div>
+            <div class="florist-name">Florist: Riyas Ahammed</div>
+        </div>
+
+        <div class="receipt-body">
+            <div class="bill-to">
+                <div class="section-title">
+                    <i class="fas fa-user"></i> BILL TO
+                </div>
+                <div class="input-group">
+                    <label for="client-name">Customer Name</label>
+                    <input type="text" id="client-name" placeholder="Enter customer name">
+                </div>
+                <div class="input-group">
+                    <label for="client-address">Address</label>
+                    <input type="text" id="client-address" placeholder="Enter customer address">
+                </div>
+                <div class="input-group">
+                    <label for="client-phone">Phone</label>
+                    <input type="text" id="client-phone" placeholder="Enter customer phone">
+                </div>
+            </div>
+
+            <div class="section-title">
+                <i class="fas fa-list"></i> ITEMS
+            </div>
+
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th width="10%">#</th>
+                        <th width="50%">Item</th>
+                        <th width="20%">Qty</th>
+                        <th width="20%">Price (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="items-body">
+                    <tr>
+                        <td>1</td>
+                        <td><input type="text" placeholder="Item description"></td>
+                        <td class="quantity"><input type="number" class="qty-input" min="1" value="1"></td>
+                        <td class="price"><input type="number" class="price-input" min="0" step="0.01" value="0.00"></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="3" style="text-align:right;">Total (₹)</td>
+                        <td id="total-cell">0.00</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <button class="add-item-btn" id="add-item">
+                <i class="fas fa-plus-circle"></i> Add Item
+            </button>
+
+        <div class="receipt-footer">
+            <div class="thank-you">Thank you for your business!</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const itemsBody = document.getElementById('items-body');
+            
+            // Add new item row
+            document.getElementById('add-item').addEventListener('click', function() {
+                const rowCount = itemsBody.children.length + 1;
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${rowCount}</td>
+                    <td><input type="text" placeholder="Item description"></td>
+                    <td class="quantity"><input type="number" class="qty-input" min="1" value="1"></td>
+                    <td class="price"><input type="number" class="price-input" min="0" step="0.01" value="0.00"></td>
+                `;
+                itemsBody.appendChild(newRow);
+                
+                // Add event listeners to new inputs
+                const qtyInput = newRow.querySelector('.qty-input');
+                const priceInput = newRow.querySelector('.price-input');
+                
+                qtyInput.addEventListener('input', calculateTotal);
+                priceInput.addEventListener('input', calculateTotal);
+            });
+            
+            // Calculate total
+            function calculateTotal() {
+                let total = 0;
+                
+                document.querySelectorAll('#items-body tr').forEach(row => {
+                    const qty = parseFloat(row.querySelector('.qty-input').value) || 0;
+                    const price = parseFloat(row.querySelector('.price-input').value) || 0;
+                    total += qty * price;
+                });
+                
+                document.getElementById('total-cell').textContent = total.toFixed(2);
+            }
+            
+            // Initial inputs
+            document.querySelectorAll('.qty-input, .price-input').forEach(input => {
+                input.addEventListener('input', calculateTotal);
+            });
+            
+            // Generate bill
+            document.getElementById('generate-bill').addEventListener('click', function() {
+                // Simple form validation
+                const customerName = document.getElementById('client-name').value;
+                if (!customerName) {
+                    alert('Please enter customer name');
+                    return;
+                }
+                
+                let hasItems = false;
+                document.querySelectorAll('#items-body tr').forEach(row => {
+                    const desc = row.querySelector('td:nth-child(2) input').value;
+                    if (desc) hasItems = true;
+                });
+                
+                if (!hasItems) {
+                    alert('Please add at least one item');
+                    return;
+                }
+                
+                alert('Bill generated successfully! You can now print it.');
+            });
+            
+            // Print bill
+            document.getElementById('print-bill').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Reset bill
+            document.getElementById('reset-bill').addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset the bill? All data will be lost.')) {
+                    document.getElementById('client-name').value = '';
+                    document.getElementById('client-address').value = '';
+                    document.getElementById('client-phone').value = '';
+                    
+                    // Clear all item rows except the first one
+                    while (itemsBody.children.length > 1) {
+                        itemsBody.removeChild(itemsBody.lastChild);
+                    }
+                    
+                    // Reset first row
+                    const firstRow = itemsBody.children[0];
+                    firstRow.querySelector('td:nth-child(2) input').value = '';
+                    firstRow.querySelector('.qty-input').value = '1';
+                    firstRow.querySelector('.price-input').value = '0.00';
+                    
+                    // Reset total
+                    document.getElementById('total-cell').textContent = '0.00';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
